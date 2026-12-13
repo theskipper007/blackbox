@@ -1,0 +1,57 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --frozen --all-extras
+      - run: uv run ruff check .
+      - run: uv run pytest -q
+      - name: Recorder overhead
+        run: uv run python scripts/bench.py
+      - name: Core has no dependencies
+        run: |
+          uv run python -I -c "import blackbox, sys; mods = {m.split('.')[0] for m in sys.modules}; bad = mods & {'fastapi','cryptography','pydantic','opentelemetry'}; sys.exit(f'core imported {bad}' if bad else 0)"
+      - name: Static security scan
+        run: uvx bandit -q -r src -ll
+
+  # The recorder checking its own demo ledger: seed it, verify every run, then prove tampering is caught.
+  ledger:
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --frozen --all-extras
+      - run: uv run blackbox demo --db demo.db
+      - run: uv run blackbox verify --db demo.db
+      - name: A changed event must fail verification
+        run: |
+          python3 -c "import sqlite3; c = sqlite3.connect('demo.db'); c.execute('DROP TRIGGER events_no_update'); c.execute(\"UPDATE events SET name='forged' WHERE run_id='R-0010' AND seq=3\"); c.commit()"
+          if uv run blackbox verify --db demo.db --run R-0010; then echo "tampering was not detected"; exit 1; fi
+
+  web:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci
+      - run: npm audit --omit=dev --audit-level=high
+      - run: npm run build

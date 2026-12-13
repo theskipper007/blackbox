@@ -1,0 +1,145 @@
+@import "tailwindcss";
+@import "@fontsource/public-sans/400.css";
+@import "@fontsource/public-sans/500.css";
+@import "@fontsource/public-sans/600.css";
+@import "@fontsource/source-serif-4/600.css";
+@import "@fontsource/jetbrains-mono/400.css";
+@import "@fontsource/jetbrains-mono/500.css";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* Ledger paper and ink, with flight-recorder orange as the one accent.
+   Orange marks "this is the thing happening now"; red, amber and green only mean a check's result. */
+:root {
+  --paper: #f3f0e8;
+  --sheet: #fbfaf6;
+  --well: #ebe7dc;
+  --rule: #dcd6c8;
+  --rule-strong: #c4bcaa;
+  --ink: #1d1b17;
+  --ink-2: #45413a;
+  --ink-3: #5c574d;
+  --signal: #d9480f;
+  --signal-ink: #a3360a;
+  --signal-wash: #fbe3d6;
+  --slate: #3d4a5c;
+  --slate-wash: #e3e7ec;
+  --pass: #2f6b3a;
+  --pass-wash: #e2efe1;
+  --flag: #7a5200;
+  --flag-wash: #f6ebcf;
+  --block: #a8261c;
+  --block-wash: #f8e0dc;
+  --action: #b93d0b;
+  --action-hover: #8f2f08;
+  --action-ink: #ffffff;
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --paper: #11151b;
+  --sheet: #171c24;
+  --well: #0d1116;
+  --rule: #273040;
+  --rule-strong: #364153;
+  --ink: #ece8df;
+  --ink-2: #c9c4b8;
+  --ink-3: #a6a194;
+  --signal: #ff7a3d;
+  --signal-ink: #ff9a66;
+  --signal-wash: #3a2116;
+  --slate: #9fb0c6;
+  --slate-wash: #1f2835;
+  --pass: #7cc488;
+  --pass-wash: #17281b;
+  --flag: #e6b450;
+  --flag-wash: #2e2512;
+  --block: #ff8a7a;
+  --block-wash: #351a17;
+  --action: #ff7a3d;
+  --action-hover: #ff9a66;
+  --action-ink: #1d1b17;
+  color-scheme: dark;
+}
+
+@theme {
+  --color-paper: var(--paper);
+  --color-sheet: var(--sheet);
+  --color-well: var(--well);
+  --color-rule: var(--rule);
+  --color-rule-strong: var(--rule-strong);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-signal: var(--signal);
+  --color-signal-ink: var(--signal-ink);
+  --color-signal-wash: var(--signal-wash);
+  --color-slate: var(--slate);
+  --color-slate-wash: var(--slate-wash);
+  --color-pass: var(--pass);
+  --color-pass-wash: var(--pass-wash);
+  --color-flag: var(--flag);
+  --color-flag-wash: var(--flag-wash);
+  --color-block: var(--block);
+  --color-block-wash: var(--block-wash);
+  --font-sans: "Public Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Source Serif 4", ui-serif, Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --text-md: 1.0625rem;
+}
+
+html {
+  background: var(--paper);
+  color: var(--ink);
+  scrollbar-gutter: stable;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  font-family: var(--font-sans);
+  font-feature-settings: "tnum" 1;
+  line-height: 1.55;
+  min-height: 100dvh;
+}
+h1, h2, h3 { text-wrap: balance; }
+p, li, dd { text-wrap: pretty; }
+::selection { background: var(--signal-wash); color: var(--ink); }
+:focus-visible { outline: 2px solid var(--signal); outline-offset: 2px; border-radius: 4px; }
+
+/* ruled ledger lines behind long tables */
+.ruled > * + * { border-top: 1px solid var(--rule); }
+
+.hash { font-family: var(--font-mono); font-size: 0.8125rem; letter-spacing: -0.01em; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  height: 2.75rem; padding: 0 1.125rem; border-radius: 6px; font-weight: 500; font-size: 0.9375rem;
+  transition: background-color 150ms, border-color 150ms, color 150ms, transform 120ms;
+  user-select: none; white-space: nowrap;
+}
+.btn:active { transform: translateY(1px); }
+.btn-primary { background: var(--action); color: var(--action-ink); }
+.btn-primary:hover { background: var(--action-hover); }
+.btn-ghost { border: 1px solid var(--rule-strong); color: var(--ink); background: var(--sheet); }
+.btn-ghost:hover { border-color: var(--ink); }
+.btn[disabled] { opacity: 0.5; pointer-events: none; }
+
+.link { color: var(--signal-ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.link:hover { text-decoration-thickness: 2px; }
+
+@keyframes node-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.node-in { animation: node-in 260ms ease-out both; }
+@keyframes pulse-ring { 0% { opacity: 0.55; r: 6; } 100% { opacity: 0; r: 16; } }
+.pulse { animation: pulse-ring 1.4s ease-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; }
+}
+
+@media print {
+  html { background: #fff; }
+  .no-print { display: none !important; }
+  .print-sheet { box-shadow: none !important; border: 0 !important; }
+}
+
+/* 44px tap targets for links that sit outside running text */
+td a, .tap { display: inline-flex; align-items: center; min-height: 44px; }

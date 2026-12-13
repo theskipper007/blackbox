@@ -16,7 +16,7 @@ from ..store import Store
 from ..verify import Ed25519Signer
 from .agent import SCENARIOS, SimClock, simulate
 
-END = datetime(2026, 12, 12, 18, 0, tzinfo=UTC)
+END = datetime(2026, 12, 12, 4, 0, tzinfo=UTC)  # 08:00 in Dubai
 DAYS = 30
 WEIGHTS = {
     "clean-payment": 46,
@@ -57,7 +57,7 @@ def build_history(db: str | Path, seed: int = 7) -> dict[str, int]:
         day_start = start + timedelta(days=day)
         weekend = day_start.weekday() in (5, 6)  # UAE weekend: Saturday and Sunday
         per_day = rng.randint(4, 7) if weekend else rng.randint(8, 12)
-        times = sorted(rng.randint(6 * 3600, 20 * 3600) for _ in range(per_day))
+        times = sorted(rng.randint(0, 10 * 3600) for _ in range(per_day))  # 08:00 to 18:00 Dubai
         for t in times:
             n += 1
             sc = rng.choices(ids, weights)[0]
