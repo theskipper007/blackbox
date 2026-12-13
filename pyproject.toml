@@ -1,0 +1,39 @@
+[project]
+name = "blackbox-recorder"
+version = "1.0.0"
+description = "Tamper-evident flight recorder for AI agents: hash-chained audit trail, query API and live views"
+readme = "README.md"
+license = "MIT"
+authors = [{ name = "Arun M V" }]
+requires-python = ">=3.12"
+# The recorder itself needs only the standard library.
+dependencies = []
+
+[project.optional-dependencies]
+sign = ["cryptography>=46.0.0"]
+otel = ["opentelemetry-sdk>=1.39.0"]
+api = ["fastapi>=0.168.0", "uvicorn>=0.56.0", "cryptography>=46.0.0"]
+
+[project.scripts]
+blackbox = "blackbox.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.11.32,<0.12.0"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "blackbox"
+
+[dependency-groups]
+dev = ["pytest>=9.2.0", "ruff>=0.17.7", "httpx>=0.29.0"]
+
+[tool.ruff]
+line-length = 135
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S"]
+ignore = ["S101", "S603", "S607", "S311", "S608"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
