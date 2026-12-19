@@ -217,13 +217,13 @@ export function Landing() {
           conventions, so the record lines up with the tracing you may already have.
         </p>
         <div className="mt-8 overflow-x-auto rounded-lg border border-rule bg-sheet">
-          <table className="w-full min-w-[680px] text-left text-[0.9375rem]">
-            <thead className="text-sm text-ink-2"><tr className="border-b border-rule"><th className="px-4 py-3 font-medium">Standard</th><th className="px-4 py-3 font-medium">What it asks</th><th className="px-4 py-3 font-medium">Where the record answers</th></tr></thead>
+          <table className="w-full text-left text-[0.9375rem]">
+            <thead className="text-sm text-ink-2"><tr className="border-b border-rule"><th className="px-4 py-3 font-medium">Standard</th><th className="hidden px-4 py-3 font-medium md:table-cell">What it asks</th><th className="px-4 py-3 font-medium">Where the record answers</th></tr></thead>
             <tbody>
               {(controls.state === "ready" ? controls.data : []).map((c) => (
                 <tr key={c.id} className="border-b border-rule align-top last:border-0">
                   <td className="px-4 py-3"><span className="font-medium">{c.framework}</span><span className="block text-sm text-ink-2">{c.ref}</span></td>
-                  <td className="px-4 py-3">{c.title}</td>
+                  <td className="hidden px-4 py-3 md:table-cell">{c.title}</td>
                   <td className="px-4 py-3 text-ink-2">{c.evidence}</td>
                 </tr>
               ))}

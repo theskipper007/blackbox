@@ -22,7 +22,7 @@ export function Runs() {
       <p className="mt-3 max-w-[70ch] text-md text-ink-2">
         Seeded history from the same simulated agent as the live demo, across three releases. Version 1.3 shipped with a bug. The record shows it.
       </p>
-      {stats.state === "loading" && <Loading />}
+      {stats.state === "loading" && <div className="min-h-[100dvh]"><Loading /></div>}
       {stats.state === "error" && <ErrorNote error={stats.error} />}
       {stats.state === "ready" && <Fleet s={stats.data} />}
       <h2 className="mt-12 font-serif text-2xl font-semibold">Latest runs</h2>
@@ -65,11 +65,11 @@ function Fleet({ s }: { s: Stats }) {
       )}
       <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
         <Sheet className="min-w-0 p-6">
-          <h2 className="font-serif text-xl font-semibold">Runs per day by outcome</h2>
+          <h2 className="font-serif text-2xl font-semibold">Runs per day by outcome</h2>
           <DayChart s={s} />
         </Sheet>
         <Sheet className="p-6">
-          <h2 className="font-serif text-xl font-semibold">Safety checks that fired</h2>
+          <h2 className="font-serif text-2xl font-semibold">Safety checks that fired</h2>
           <ul className="mt-4 ruled">
             {s.policy_hits.map((p) => (
               <li key={p.policy + p.result} className="flex items-center justify-between gap-3 py-2.5">
@@ -153,14 +153,14 @@ function DayChart({ s }: { s: Stats }) {
 function RunTable({ runs }: { runs: Run[] }) {
   return (
     <div className="mt-4 overflow-x-auto rounded-lg border border-rule bg-sheet">
-      <table className="w-full min-w-[760px] text-left text-[0.9375rem]">
+      <table className="w-full text-left text-[0.9375rem]">
         <thead className="text-sm text-ink-2">
           <tr className="border-b border-rule">
             <th className="px-4 py-3 font-medium">Run</th>
-            <th className="px-4 py-3 font-medium">Started (Dubai)</th>
+            <th className="hidden px-4 py-3 font-medium md:table-cell">Started (Dubai)</th>
             <th className="px-4 py-3 font-medium">What was asked</th>
-            <th className="px-4 py-3 font-medium">Version</th>
-            <th className="px-4 py-3 font-medium">Checks raised</th>
+            <th className="hidden px-4 py-3 font-medium md:table-cell">Version</th>
+            <th className="hidden px-4 py-3 font-medium md:table-cell">Checks raised</th>
             <th className="px-4 py-3 font-medium">Approvals</th>
             <th className="px-4 py-3 font-medium">Outcome</th>
           </tr>
@@ -171,10 +171,10 @@ function RunTable({ runs }: { runs: Run[] }) {
             return (
               <tr key={r.run_id} className={`border-b border-rule last:border-0 ${gap ? "bg-block-wash" : "hover:bg-well"}`}>
                 <td className="px-4 py-2"><Link className="link font-mono text-sm" to={`/runs/${r.run_id}`}>{r.run_id}</Link></td>
-                <td className="px-4 py-2 font-mono text-sm whitespace-nowrap">{dateTime(r.started_at)}</td>
+                <td className="hidden px-4 py-2 font-mono text-sm whitespace-nowrap md:table-cell">{dateTime(r.started_at)}</td>
                 <td className="px-4 py-2">{SCEN[r.labels.scenario] ?? r.labels.scenario}<span className="block text-sm text-ink-2">{r.labels.payee}</span></td>
-                <td className="px-4 py-2 font-mono text-sm">{r.version}</td>
-                <td className="px-4 py-2 font-mono text-sm">{(r.flags ?? 0) + (r.blocks ?? 0)}</td>
+                <td className="hidden px-4 py-2 font-mono text-sm md:table-cell">{r.version}</td>
+                <td className="hidden px-4 py-2 font-mono text-sm md:table-cell">{(r.flags ?? 0) + (r.blocks ?? 0)}</td>
                 <td className="px-4 py-2 font-mono text-sm">{r.approvals}{gap && <span className="ml-2 font-sans text-block">missing</span>}</td>
                 <td className="px-4 py-2">{OUTCOME_WORD[r.outcome ?? "null"] ?? r.outcome}</td>
               </tr>
@@ -198,7 +198,7 @@ export function RunPage() {
   const [check, setCheck] = useState<Verification | null>(null);
   return (
     <div className="mx-auto max-w-[1440px] px-4 py-8 sm:px-8">
-      <p className="text-sm"><Link className="link" to="/runs">All runs</Link></p>
+      <p className="text-sm"><Link className="link tap" to="/runs">All runs</Link></p>
       {detail.state === "loading" && <Loading />}
       {detail.state === "error" && <ErrorNote error={detail.error} />}
       {detail.state === "ready" && (

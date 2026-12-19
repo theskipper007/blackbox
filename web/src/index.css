@@ -143,3 +143,5 @@ p, li, dd { text-wrap: pretty; }
 
 /* 44px tap targets for links that sit outside running text */
 td a, .tap { display: inline-flex; align-items: center; min-height: 44px; }
+/* show operators as typed: != and >= are part of the query language */
+.font-mono, pre, code, .hash, textarea { font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0; }

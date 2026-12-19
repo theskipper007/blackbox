@@ -128,7 +128,7 @@ export function Demo() {
         </div>
       </div>
 
-      {scenarios.state === "loading" && <Loading label="Loading scenarios" />}
+      {scenarios.state === "loading" && <div className="min-h-[100dvh] lg:min-h-[316px]"><Loading label="Loading scenarios" /></div>}
       {scenarios.state === "error" && <ErrorNote error={scenarios.error} />}
       {scenarios.state === "ready" && (
         <fieldset className="mt-8" disabled={busy}>

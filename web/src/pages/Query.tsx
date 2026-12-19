@@ -52,8 +52,7 @@ export function Query() {
         A small query language over every recorded step. It compiles to SQL with every value passed as a parameter, so it can read the ledger
         and nothing else.
       </p>
-      <div className="mt-8 grid gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
-        <div className="min-w-0">
+      <div className="mt-8">
           <form
             onSubmit={(e) => {
               e.preventDefault();
@@ -80,67 +79,66 @@ export function Query() {
               <span className="text-sm text-ink-2">Ctrl or Cmd + Enter</span>
             </div>
           </form>
+      </div>
+      <h2 className="mt-8 font-serif text-xl font-semibold">Saved questions</h2>
+      <ul className="mt-3 grid gap-x-6 sm:grid-cols-2 lg:grid-cols-3">
+        {SAVED.map((s) => (
+          <li key={s.q} className="border-t border-rule">
+            <button
+              type="button"
+              className="block w-full py-3 text-left hover:text-signal-ink"
+              onClick={() => {
+                setQ(s.q);
+                run(s.q);
+              }}
+            >
+              <span className="block">{s.what}</span>
+              <span className="mt-1 block font-mono text-[0.8125rem] break-words text-ink-2">{s.q}</span>
+            </button>
+          </li>
+        ))}
+      </ul>
           {err && <ErrorNote error={err} />}
-          {res && (
-            <div className="mt-6">
-              <p className="text-ink-2" aria-live="polite">{res.count} row{res.count === 1 ? "" : "s"}{res.limit_hit ? " (limit reached)" : ""}</p>
-              <div className="mt-2 max-h-[60dvh] overflow-auto rounded-lg border border-rule bg-sheet">
-                <table className="w-full text-left text-[0.9375rem]">
-                  <thead className="sticky top-0 bg-sheet text-sm text-ink-2">
-                    <tr className="border-b border-rule">{res.columns.map((c) => <th key={c} className="px-3 py-2 font-medium whitespace-nowrap">{c}</th>)}</tr>
-                  </thead>
-                  <tbody>
-                    {res.rows.map((r, i) => (
-                      <tr key={i} className="border-b border-rule last:border-0 hover:bg-well">
-                        {r.map((v, j) => (
-                          <td key={j} className="px-3 py-2 font-mono text-sm whitespace-nowrap">
-                            {j === runCol && typeof v === "string" ? <Link className="link" to={`/runs/${v}`}>{v}</Link> : v == null ? "" : String(v)}
-                          </td>
-                        ))}
-                      </tr>
+      {res && (
+        <div className="mt-6">
+          <p className="text-ink-2" aria-live="polite">{res.count} row{res.count === 1 ? "" : "s"}{res.limit_hit ? " (limit reached)" : ""}</p>
+          <div className="mt-2 max-h-[60dvh] overflow-auto rounded-lg border border-rule bg-sheet">
+            <table className="w-full text-left text-[0.9375rem]">
+              <thead className="sticky top-0 bg-sheet text-sm text-ink-2">
+                <tr className="border-b border-rule">{res.columns.map((c) => <th key={c} className="px-3 py-2 font-medium whitespace-nowrap">{c}</th>)}</tr>
+              </thead>
+              <tbody>
+                {res.rows.map((r, i) => (
+                  <tr key={i} className="border-b border-rule last:border-0 hover:bg-well">
+                    {r.map((v, j) => (
+                      <td key={j} className="px-3 py-2 font-mono text-sm whitespace-nowrap">
+                        {j === runCol && typeof v === "string" ? <Link className="link" to={`/runs/${v}`}>{v}</Link> : v == null ? "" : String(v)}
+                      </td>
                     ))}
-                  </tbody>
-                </table>
-              </div>
-              <details className="mt-3">
-                <summary className="inline-flex h-11 cursor-pointer items-center text-sm text-ink-2">Show the SQL it ran</summary>
-                <pre className="overflow-x-auto rounded-md bg-well p-3 font-mono text-[0.8125rem] whitespace-pre-wrap">{res.sql}{"\n\n"}params: {JSON.stringify(res.params)}</pre>
-              </details>
-            </div>
-          )}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <details className="mt-3">
+            <summary className="inline-flex h-11 cursor-pointer items-center text-sm text-ink-2">Show the SQL it ran</summary>
+            <pre className="overflow-x-auto rounded-md bg-well p-3 font-mono text-[0.8125rem] whitespace-pre-wrap">{res.sql}{"\n\n"}params: {JSON.stringify(res.params)}</pre>
+          </details>
         </div>
-        <aside className="min-w-0">
-          <h2 className="font-serif text-xl font-semibold">Saved questions</h2>
-          <ul className="mt-3 ruled">
-            {SAVED.map((s) => (
-              <li key={s.q}>
-                <button
-                  type="button"
-                  className="block w-full py-3 text-left hover:text-signal-ink"
-                  onClick={() => {
-                    setQ(s.q);
-                    run(s.q);
-                  }}
-                >
-                  <span className="block">{s.what}</span>
-                  <span className="mt-1 block font-mono text-[0.8125rem] break-words text-ink-2">{s.q}</span>
-                </button>
-              </li>
-            ))}
-          </ul>
-          <h2 className="mt-8 font-serif text-xl font-semibold">Grammar</h2>
+      )}
+      <details className="mt-10 border-t border-rule pt-4">
+        <summary className="inline-flex h-11 cursor-pointer items-center font-serif text-xl font-semibold">Grammar and fields</summary>
           <pre className="mt-3 rounded-md bg-well p-3 font-mono text-[0.8125rem] leading-relaxed whitespace-pre-wrap">
-            {`[FROM events | runs] [WHERE]
+          {`[FROM events | runs] [WHERE]
   field op value  (op: = != > >= < <= ~)
   field IN (a, b)   field IS [NOT] NULL
   AND  OR  NOT  ( )
 [GROUP BY field] [ORDER BY field [DESC]]
 [LIMIT n]  (max 500)`}
-          </pre>
-          <p className="mt-3 text-sm text-ink-2"><span className="font-medium text-ink">events:</span> {FIELDS.events}</p>
-          <p className="mt-2 text-sm text-ink-2"><span className="font-medium text-ink">runs:</span> {FIELDS.runs}</p>
-        </aside>
-      </div>
+        </pre>
+        <p className="mt-3 text-sm text-ink-2"><span className="font-medium text-ink">events:</span> {FIELDS.events}</p>
+        <p className="mt-2 text-sm text-ink-2"><span className="font-medium text-ink">runs:</span> {FIELDS.runs}</p>
+      </details>
     </div>
   );
 }

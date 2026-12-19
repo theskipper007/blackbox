@@ -12,7 +12,7 @@ export function Evidence() {
   return (
     <div className="mx-auto max-w-[960px] px-4 py-8 sm:px-8">
       <div className="no-print flex flex-wrap items-center justify-between gap-3">
-        <Link className="link text-sm" to={`/runs/${runId}`}>Back to the run</Link>
+        <Link className="link tap text-sm" to={`/runs/${runId}`}>Back to the run</Link>
         <div className="flex gap-2">
           <a className="btn btn-ghost" href={`/api/v1/runs/${runId}/evidence`}>JSON</a>
           <button type="button" className="btn btn-primary" onClick={() => window.print()}>Print or save as PDF</button>
@@ -83,11 +83,11 @@ function Pack({ e }: { e: E }) {
           </p>
         )}
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[620px] text-left text-[0.9375rem]">
+          <table className="w-full text-left text-[0.9375rem]">
             <thead className="text-sm text-ink-2">
               <tr className="border-b border-rule">
                 <th className="py-2 pr-4 font-medium">Control</th>
-                <th className="py-2 pr-4 font-medium">What it asks</th>
+                <th className="hidden py-2 pr-4 font-medium md:table-cell">What it asks</th>
                 <th className="py-2 pr-4 font-medium">Evidence in this record</th>
                 <th className="py-2 font-medium">Status</th>
               </tr>
@@ -96,7 +96,7 @@ function Pack({ e }: { e: E }) {
               {e.controls.map((c) => (
                 <tr key={c.id} className="border-b border-rule align-top last:border-0">
                   <td className="py-3 pr-4"><span className="font-medium">{c.framework}</span><span className="block text-sm text-ink-2">{c.ref}</span></td>
-                  <td className="py-3 pr-4">{c.title}</td>
+                  <td className="hidden py-3 pr-4 md:table-cell">{c.title}</td>
                   <td className="py-3 pr-4 text-ink-2">{c.evidence}</td>
                   <td className="py-3">{c.supported ? <Tag tone="pass">supported</Tag> : <Tag tone="block">gap</Tag>}</td>
                 </tr>

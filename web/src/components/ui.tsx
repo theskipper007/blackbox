@@ -55,7 +55,7 @@ export function Stat({ label, value, note }: { label: string; value: ReactNode; 
   return (
     <div className="min-w-0">
       <dt className="text-sm text-ink-2">{label}</dt>
-      <dd className="mt-1 font-serif text-[2rem] leading-tight font-semibold">{value}</dd>
+      <dd className="mt-1 font-serif text-2xl leading-tight font-semibold">{value}</dd>
       {note && <dd className="mt-1 text-sm text-ink-2">{note}</dd>}
     </div>
   );
@@ -83,7 +83,7 @@ export function Code({ children, label }: { children: string; label?: string }) 
   return (
     <figure className="min-w-0">
       {label && <figcaption className="mb-2 font-mono text-[0.8125rem] text-ink-2">{label}</figcaption>}
-      <pre className="overflow-x-auto rounded-md bg-[#1d1b17] p-4 font-mono text-[0.8125rem] leading-relaxed whitespace-pre-wrap text-[#ece8df]">
+      <pre className="overflow-x-auto rounded-md bg-[#1d1b17] p-4 font-mono text-[0.8125rem] leading-relaxed whitespace-pre-wrap text-[#ece8df] [overflow-wrap:anywhere]">
         <code>{children}</code>
       </pre>
     </figure>

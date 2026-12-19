@@ -98,13 +98,13 @@ export function Docs() {
           Interactive reference at <a className="link" href="/api/docs">/api/docs</a>, machine-readable at <a className="link" href="/api/v1/openapi.json">/api/v1/openapi.json</a>.
         </p>
         <div className="mt-4 overflow-x-auto rounded-lg border border-rule bg-sheet">
-          <table className="w-full min-w-[640px] text-left text-[0.9375rem]">
+          <table className="w-full text-left text-[0.9375rem]">
             <tbody>
               {API.map(([m, p, d]) => (
                 <tr key={m + p} className="border-b border-rule last:border-0">
-                  <td className="px-4 py-2.5 font-mono text-sm text-ink-2">{m}</td>
-                  <td className="px-4 py-2.5 font-mono text-sm">{p}</td>
-                  <td className="px-4 py-2.5">{d}</td>
+                  <td className="px-3 py-2.5 font-mono text-sm text-ink-2 sm:px-4">{m}</td>
+                  <td className="px-4 py-2.5 font-mono text-sm [overflow-wrap:anywhere]">{p}</td>
+                  <td className="hidden px-4 py-2.5 sm:table-cell">{d}</td>
                 </tr>
               ))}
             </tbody>
