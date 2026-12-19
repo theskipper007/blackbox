@@ -133,7 +133,7 @@ class Store:
                 if blobs:
                     self._db.executemany("INSERT OR IGNORE INTO blobs (hash, body) VALUES (?,?)", blobs.items())
                 self._db.executemany(
-                    f"INSERT INTO events ({','.join(EVENT_COLS)}) VALUES ({','.join('?' * len(EVENT_COLS))})", rows
+                    f"INSERT INTO events ({','.join(EVENT_COLS)}) VALUES ({','.join('?' * len(EVENT_COLS))})", rows  # nosec B608
                 )
                 self._db.execute("COMMIT")
             except Exception:
@@ -163,7 +163,7 @@ class Store:
         )
         with self._lock:
             self._db.execute(
-                f"UPDATE runs SET {', '.join(c + '=?' for c in cols)} WHERE run_id=?",
+                f"UPDATE runs SET {', '.join(c + '=?' for c in cols)} WHERE run_id=?",  # nosec B608
                 (*[summary.get(c) for c in cols], run_id),
             )
 

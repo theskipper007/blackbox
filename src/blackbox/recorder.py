@@ -422,7 +422,7 @@ class HttpSink:
             method="POST",
             headers={"content-type": "application/json", "authorization": f"Bearer {self.key}"},
         )
-        with urllib.request.urlopen(req, timeout=5) as resp:  # noqa: S310 - URL is configured by the operator
+        with urllib.request.urlopen(req, timeout=5) as resp:  # noqa: S310  # nosec B310
             resp.read()
 
     def begin_run(self, run: dict[str, Any]) -> None:

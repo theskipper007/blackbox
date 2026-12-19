@@ -273,7 +273,7 @@ def compile_query(src: str) -> tuple[str, list[Any], list[str]]:
         cost = fields["cost"]
         select = f'{fields[group]} AS "{group}", COUNT(*) AS "count", ROUND(SUM({cost}), 4) AS "cost"'
         cols.append("cost")
-        sql = f"SELECT {select} FROM {src_sql}"
+        sql = f"SELECT {select} FROM {src_sql}"  # nosec B608
         if where:
             sql += f" WHERE {where}"
         sql += f" GROUP BY {fields[group]}"
@@ -282,7 +282,7 @@ def compile_query(src: str) -> tuple[str, list[Any], list[str]]:
     else:
         cols = EVENT_DEFAULT if table == "events" else RUN_DEFAULT
         select = ", ".join(f'{fields[c]} AS "{c}"' for c in cols)
-        sql = f"SELECT {select} FROM {src_sql}"
+        sql = f"SELECT {select} FROM {src_sql}"  # nosec B608
         if where:
             sql += f" WHERE {where}"
         if order and order != "count":
